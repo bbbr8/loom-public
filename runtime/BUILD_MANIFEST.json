@@ -464,10 +464,20 @@
       "mode": 420,
       "sha256": "cbf31c33cb8466b6ded2cf021cf15faaf6310f28fc13393ec3125dd44994dd7e"
     },
+    "examples/dated-route.loom": {
+      "bytes": 553,
+      "mode": 420,
+      "sha256": "96be3c4334ed4c82d7e444d34002fec1bb3f9bbdf83102f0adf1833768fd701c"
+    },
     "examples/deutsch_jozsa.surd": {
       "bytes": 296,
       "mode": 420,
       "sha256": "854a6b598a587206c01250cde7660847fceeb28a05fd1dbcc5839112697edb22"
+    },
+    "examples/famous-equations.loom": {
+      "bytes": 1974,
+      "mode": 420,
+      "sha256": "d0a322af75faf7ce074267bc2f9ec7c63ce018b2c02c36d81bb80b6e6228c4ca"
     },
     "examples/frontier-batch.json": {
       "bytes": 885,
@@ -594,6 +604,11 @@
       "mode": 420,
       "sha256": "ee4ee2d990b4246569dfd2a6a4a8511c1f92c9fed831afc23765df1cd7507be3"
     },
+    "examples/shared-capacity.loom": {
+      "bytes": 980,
+      "mode": 420,
+      "sha256": "fbc3a97acb87b5d57e5e115bb02b33f3e86ecdfe26b6517b80eed51ce592b6dc"
+    },
     "examples/sqlite_bootstrap.loom": {
       "bytes": 717,
       "mode": 420,
@@ -655,9 +670,9 @@
       "sha256": "2953b538d5650a981e6005c84048a52692f0f10231a29f691bc358e3fc36ba87"
     },
     "loom_qulap/UPSTREAM.json": {
-      "bytes": 1431,
+      "bytes": 2227,
       "mode": 420,
-      "sha256": "317ee95c45d18f4b5cd8fdc4f4f41c8653ed7e98d2dc183fdac5a131e5da825f"
+      "sha256": "304eb7062729b68520dbd61816293f7cc35cddd397ea3f9cd0363843795c5d67"
     },
     "loom_qulap/__init__.py": {
       "bytes": 107,
@@ -689,10 +704,25 @@
       "mode": 420,
       "sha256": "6de64b3f53cd0a6de812b0aadf1f895164852af2c2b5f6bdbb81426d6a9c72ba"
     },
+    "loom_qulap/equation_methods.py": {
+      "bytes": 3811,
+      "mode": 420,
+      "sha256": "fb509dc4eabe1236d43c97230d5ef44bcf8a188145ceaa5c477bf4425d5ecbed"
+    },
+    "loom_qulap/equation_sheet.py": {
+      "bytes": 13595,
+      "mode": 420,
+      "sha256": "9db0a553567253c637484273bd2cef492618b0c23756cbc1d5ff0bd98ca87a05"
+    },
     "loom_qulap/model.py": {
       "bytes": 20668,
       "mode": 420,
       "sha256": "04e6bbe9a4e8819389e01fd5d51361e2deabdec6310b795659461072a58fbb49"
+    },
+    "loom_qulap/pell_equation.py": {
+      "bytes": 2518,
+      "mode": 420,
+      "sha256": "de48b5c41c32658974ff0d492c39fdb55eee21cc3a22ee244c48daae16337cf1"
     },
     "loom_qulap/surd_bridge.py": {
       "bytes": 7139,
@@ -703,6 +733,16 @@
       "bytes": 3229,
       "mode": 420,
       "sha256": "8c7d91b8b35e59e638f219df31b18d97949ec3033157b670f1c34fa8c41815c0"
+    },
+    "loom_qulap/temporal_flow.py": {
+      "bytes": 5748,
+      "mode": 420,
+      "sha256": "e2bf9a821bef3d7990f9ad9ad966f977eb0d8134ae202fd7bfd3e34a659b4fa3"
+    },
+    "loom_qulap/widest_route.py": {
+      "bytes": 4157,
+      "mode": 420,
+      "sha256": "dacca881253c9bc6dc404f34d64278181380facd886a9814ac84173d0fa8082f"
     },
     "loom_research/__init__.py": {
       "bytes": 84,
@@ -830,14 +870,14 @@
       "sha256": "3c08d5975f17f15db3fbb674c707efbb26d38c64f5bd40944169a3b89260a68c"
     },
     "surd.build.json": {
-      "bytes": 7500,
+      "bytes": 7786,
       "mode": 420,
-      "sha256": "0e02caba1424f29404560c03cc6973922ef8c7b83aa9a31f03444959fba95ca8"
+      "sha256": "c3d65d4020ea959468b11857041ace634d2c907d70bf78219d540011a1c1a6ed"
     },
     "surd.py": {
-      "bytes": 417956,
+      "bytes": 419602,
       "mode": 420,
-      "sha256": "c702e909bcbe810fd4215f74497339205d52b872e3e3e6b902ddee353ff6b6e4"
+      "sha256": "7dab627ceeb7385a15d6f30b855a6fed197385d3fe5b8695f112a8c0cc74187f"
     },
     "surd_bank.py": {
       "bytes": 12752,
@@ -860,9 +900,9 @@
       "sha256": "9c8976fea23f3df9879528df0b8fbfe264e4cbf50661ae42b61cf46dbc0ecf16"
     },
     "surd_ext.py": {
-      "bytes": 28284,
+      "bytes": 31829,
       "mode": 420,
-      "sha256": "d58afb9faa9b39ad22e68949149acbe2ec0e4033e71820b19b0b6d53d840035f"
+      "sha256": "0bae0a4320ff0849c6f97a3c4f6549fb5194c0242b8d7b7536b682a4381ad974"
     },
     "surd_improve.py": {
       "bytes": 16157,
@@ -920,9 +960,9 @@
       "sha256": "819236ca6ca745c4b40102bca4d8e96647e9843277e61e44a2e2ddaa31f1e0b2"
     },
     "surd_release.py": {
-      "bytes": 11168,
+      "bytes": 11242,
       "mode": 420,
-      "sha256": "5d74082a2db8b3e22906ae750c06dd591ae4686bd75869c98355d92337fb700b"
+      "sha256": "6f18baabf35ebea5d349ea902000d348f4cffc29c098b29372c00baa992d67f6"
     },
     "surd_search.py": {
       "bytes": 50488,
@@ -1075,9 +1115,9 @@
       "sha256": "b36582c9715d5ef7b569de608677fc171736f01562fa97bca860d42b7ca1aa69"
     },
     "tests/test_architecture.py": {
-      "bytes": 7469,
+      "bytes": 7675,
       "mode": 420,
-      "sha256": "1837d9ff019b3e6dce3d643ce0a62498b9693d9ce34b3a5e23f5b4510faa2520"
+      "sha256": "d8c14288542e73cbf165547a1143b5834dd82249d200b1c3330e1d604b8120ef"
     },
     "tests/test_assumption_frontiers.py": {
       "bytes": 10135,
@@ -1207,5 +1247,5 @@
   },
   "python_minimum": "3.9",
   "schema": "surd.build.v1",
-  "version": "1.22.0"
+  "version": "1.23.0"
 }

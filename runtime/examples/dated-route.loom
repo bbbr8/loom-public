@@ -1,0 +1,10 @@
+# Synthetic route example. Edge indices start at zero.
+let result = alien_widest_route([{"from":"A","to":"B","date":"2024-01-03","amount":"$9.00"},{"from":"A","to":"B","date":"2024-01-01","amount":"$4.00"},{"from":"B","to":"D","date":"2024-01-02","amount":"$7.00"}], "A", "D", "2024-01-02")
+print result["bottleneck"]
+print result["edge_indices"]
+print result["proof_effect"]
+expect result["verified"]
+expect result["reachable"] == true
+expect len(result["edge_indices"]) == 2
+expect result["edge_indices"][0] == 1
+expect result["edge_indices"][1] == 2

@@ -66,3 +66,12 @@ See [AI_GUIDE.md](AI_GUIDE.md), [local setup](QUICK_START.md),
 [runtime reference](runtime/README.md), [research guide](runtime/RESEARCH_ENGINE.md),
 [SQLite guide](runtime/SQLITE_BOOTSTRAP.md) and [public distribution policy](PUBLIC_DISTRIBUTION.md).
 Finite test results describe supplied inputs and models; their bounds remain explicit.
+
+
+## Equation worksheets and temporal networks
+
+A worksheet defines intermediate expressions in order and solves one rational equation in the real variable x. The solver isolates distinct roots in exact rational intervals, reports multiplicities, and retains excluded denominator zeros through cancellation. A second operation checks interval coverage, multiplicities and requested precision against the original worksheet. Specify 1 to 100 digits. Polynomial solving and replay require SymPy on Python 3.9 or newer. Install it in the active environment with `python -m pip install "sympy>=1.14,<2"` or set `QULAP_MATH_PYTHON` to that environment's Python executable.
+
+Pell requests solve x² − D y² = ±1 in positive integers for supported nonsquare D. The optional one-based index selects later solutions by binary powering. The local method catalog links tactics to references. Dated networks support a strongest chronological route and a maximum total flow across routes sharing capacity. Both operations return checkable certificates. Pell, method lookup and the network operations use the standard library.
+
+Run the Chebyshev, quintic, Pell and Wilkinson examples together with `python runtime/loom.py run runtime/examples/famous-equations.loom`. The worksheets call alien_real_equation and alien_real_equation_verify. Use alien_equation_methods("pell") to look up a method.

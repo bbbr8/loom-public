@@ -49,7 +49,7 @@ import surd_bank
 import surd_ext
 import surd_timing
 
-VERSION = "1.22.0"
+VERSION = "1.23.0"
 sys.setrecursionlimit(max(sys.getrecursionlimit(), 12000))   # Loom functions recurse through the interpreter
 SQRT2 = math.sqrt(2.0)
 TOL = 1e-9
@@ -7083,6 +7083,22 @@ _DEMO_STATEMENT = os.path.join(os.path.dirname(os.path.realpath(__file__)), "exa
 _BOOTSTRAP_DB = os.path.join(os.path.dirname(os.path.realpath(__file__)), "examples", "data", "loom-bootstrap.sqlite").replace(chr(92), '/')
 _ONTOLOGY_SCHEMA = os.path.join(os.path.dirname(os.path.realpath(__file__)), "examples", "data", "ontology-schema.json").replace(chr(92), '/')
 BUILTIN_DOCS = [
+    ("alien_real_equation", "alien_real_equation(definitions, equation [, digits])",
+     "exact real roots and excluded points of a named rational worksheet using SymPy",
+     'alien_real_equation(["a=x-1"], "a^2=0")["distinct_root_count"]', "1"),
+    ("alien_equation_methods", "alien_equation_methods(topic)", "local source-linked equation methods and verification checks",
+     'alien_equation_methods("pell")["count"]', "1"),
+    ("alien_real_equation_verify", "alien_real_equation_verify(definitions, equation, result [, digits])",
+     "check saved intervals, multiplicities and exclusions against the original worksheet",
+     'alien_real_equation_verify([], "x=1", alien_real_equation([], "x=1"))["checked_intervals"]', "1"),
+    ("alien_pell", "alien_pell(D, rhs [, index])", "indexed positive integer solution by continued fractions and binary powering",
+     'alien_pell(61, 1)["convergents_used"]', "22"),
+    ("alien_temporal_flow", "alien_temporal_flow(edges, source, target [, as_of])",
+     "maximum combined dated flow with shared capacities, per-edge allocation and a verified minimum cut",
+     'alien_temporal_flow([{"from":"S","to":"T","date":@2024-01-01,"amount":$3}], "S", "T")["total"]', "$3.00"),
+    ("alien_widest_route", "alien_widest_route(edges, source, target [, as_of])",
+     "maximum single-chain capacity through the inclusive date, with verified zero-based input edge indices",
+     'alien_widest_route([{"from":"A","to":"B","date":@2020-01-01,"amount":$2}], "A", "B")["bottleneck"]', "$2.00"),
     ("ontology_check", "ontology_check(schema)", "Compile versioned inherited ontology shapes without mutating graph data",
      'ontology_check('+json.dumps(_ONTOLOGY_SCHEMA)+')["ok"]', "true"),
     ("sqlite_status", "sqlite_status(path, options?)", "Inspect a native SQLite graph without changing it",
@@ -7336,6 +7352,8 @@ def describe_builtins(include_integrations=False):
     out = []
     for name, sig, doc, ex_src, expect_txt in BUILTIN_DOCS:
         scope = "configured-data-integration" if name in {"docs", "anchor_check", "stages"} else "portable"
+        if name in {"alien_real_equation", "alien_real_equation_verify"}:
+            scope = "sympy-integration"
         if scope != "portable" and not include_integrations:
             out.append({"name": name, "signature": sig, "doc": doc, "example": ex_src.replace("\n", " ; "),
                         "result": None, "verified": None, "scope": scope, "status": "integration_required"})

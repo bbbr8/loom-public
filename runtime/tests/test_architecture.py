@@ -127,6 +127,8 @@ class BuildTests(unittest.TestCase):
         from surd_release import builtin_verdict
         for scope in ('native-case-integration', 'configured-data-integration'):
             rows = [{"name": n,"scope":scope,"verified":None,"status":"integration_required"} for n in ("docs","anchor_check","stages")]
+            rows.extend({"name": n, "scope": "sympy-integration", "verified": None, "status": "integration_required"}
+                        for n in ("alien_real_equation", "alien_real_equation_verify"))
             self.assertEqual(builtin_verdict({"builtins":rows})["state"], "failed")
             rows.append({"name":"ordinary","scope":"portable","verified":True})
             self.assertEqual(builtin_verdict({"builtins":rows})["state"], "passed")
