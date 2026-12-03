@@ -21,7 +21,9 @@ PORTAL = {"portal", "portal_realm", "portal_stats", "portal_order", "last_portal
 DOCS = {"docs", "kinds", "anchor_check", "stages", "collections"}
 PHYSICS = {"rayleigh", "spectral_lines", "zeno_test", "detailed_balance", "residence"}
 NETWORK = {"net_bounds", "timing"}
-FUNCS = LEDGER | OBSERVE | PORTAL | DOCS | PHYSICS | NETWORK
+EQUATIONS = {"alien_real_equation", "alien_real_equation_verify", "alien_pell", "alien_equation_methods",
+             "alien_widest_route", "alien_temporal_flow"}
+FUNCS = EQUATIONS | LEDGER | OBSERVE | PORTAL | DOCS | PHYSICS | NETWORK
 
 
 def _lang(K, v):
@@ -215,7 +217,81 @@ def _timing(it, K, v, pos):
             "hits": [{"statement": D(x), "event": D(y), "lag": K.R2(y - x)} for x, y in r["hits"]]}
 
 
+def _equation_argument(K, value):
+    if value is K.NONE:
+        return None
+    if isinstance(value, K.R2):
+        if not value.is_rational() or value.a.denominator != 1:
+            raise ValueError("Equation metadata requires exact integers")
+        return int(value.a)
+    if isinstance(value, list):
+        return [_equation_argument(K, item) for item in value]
+    if isinstance(value, dict):
+        return {key: _equation_argument(K, item) for key, item in value.items()}
+    if isinstance(value, (str, bool)):
+        return value
+    raise ValueError("Unsupported equation argument")
+
+
+def _equations(K, name, v, pos):
+    import datetime as _dt
+    iso = lambda x: _dt.date.fromordinal(K.date_of(x, pos)).isoformat()
+
+    def cents(x):
+        c = K.money_of(x, pos) * 100
+        if c.denominator != 1 or c < 0: raise _err(K, f"{name} needs non-negative amounts in whole cents", pos)
+        return int(c)
+
+    def maps(x, what):
+        if not isinstance(x, list) or not all(isinstance(e, dict) for e in x): raise _err(K, f"{what} is a list of maps", pos)
+        return x
+    if name == "alien_equation_methods":
+        from loom_qulap.equation_methods import methods
+        _need(K, name, v, (1,), "(topic)", pos)
+        try:
+            return _lang(K, methods(v[0]))
+        except ValueError as exc:
+            raise _err(K, str(exc), pos)
+    if name in ("alien_real_equation", "alien_real_equation_verify", "alien_pell"):
+        from loom_qulap.equation_sheet import run_sheet, verify_sheet
+        from loom_qulap.pell_equation import pell
+        if name == "alien_real_equation_verify":
+            fn, arities, signature = verify_sheet, (3, 4), "(definitions, equation, result [, digits])"
+        elif name == "alien_real_equation":
+            fn, arities, signature = run_sheet, (2, 3), "(definitions, equation [, digits])"
+        else:
+            fn, arities, signature = pell, (2, 3), "(D, rhs [, index])"
+        _need(K, name, v, arities, signature, pos)
+        try:
+            return _lang(K, fn(*[_equation_argument(K, arg) for arg in v]))
+        except ValueError as exc:
+            raise _err(K, str(exc), pos)
+    if name in ("alien_widest_route", "alien_temporal_flow"):
+        _need(K, name, v, (3, 4), "(edges, source, target [, as_of])", pos)
+        if name == "alien_temporal_flow":
+            from loom_qulap.temporal_flow import temporal_flow as solve, verify_temporal_flow as verify
+            amount_key = "total"
+        else:
+            from loom_qulap.widest_route import widest_route as solve, verify_route as verify
+            amount_key = "bottleneck"
+        from loom_qulap.model import ModelError as RouteError
+        events = [{"from": e.get("from"), "to": e.get("to"), "date": iso(e.get("date")),
+                   "cents": cents(e.get("amount"))} for e in maps(v[0], "edges")]
+        cutoff = iso(v[3]) if len(v) == 4 else None
+        try:
+            route = solve(events, v[1], v[2], cutoff)
+            check = verify(events, v[1], v[2], route, cutoff)
+        except RouteError as exc:
+            raise _err(K, f"{name}: {exc}", pos)
+        result = _lang(K, route)
+        result[amount_key] = K.Money(F(route[amount_key + "_cents"], 100))
+        result["verified"] = check["verified"]
+        return result
+
+
 def call(it, K, name, v, pos):
+    if name in EQUATIONS:
+        return _equations(K, name, v, pos)
     M, D, R2 = K.Money, K.Date, K.R2
     if name == "timing":
         return _timing(it, K, v, pos)

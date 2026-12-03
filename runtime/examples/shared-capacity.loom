@@ -1,0 +1,21 @@
+# Synthetic transfers. On Jan 2 only the left branch can deliver to Destination.
+let edges = [
+    {"from":"Source", "to":"Hub", "date":@2024-01-01, "amount":$10},
+    {"from":"Hub", "to":"Left", "date":@2024-01-02, "amount":$7},
+    {"from":"Hub", "to":"Right", "date":@2024-01-02, "amount":$7},
+    {"from":"Left", "to":"Destination", "date":@2024-01-02, "amount":$7},
+    {"from":"Right", "to":"Destination", "date":@2024-01-03, "amount":$7}
+]
+let one = alien_widest_route(edges, "Source", "Destination")
+let early = alien_temporal_flow(edges, "Source", "Destination", @2024-01-02)
+let all_routes = alien_temporal_flow(edges, "Source", "Destination", @2024-01-03)
+print one["bottleneck"]
+print early["total"]
+print all_routes["total"]
+print all_routes["edge_flow_cents"]
+print all_routes["cut_edge_indices"]
+expect one["bottleneck"] == $7
+expect early["total"] == $7
+expect all_routes["total"] == $10
+expect all_routes["cut_edge_indices"][0] == 0
+expect all_routes["verified"]

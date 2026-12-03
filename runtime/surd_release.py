@@ -30,10 +30,10 @@ def verdict(code, stdout, require_json=False):
 def builtin_verdict(data):
     rows = data.get("builtins", []) if isinstance(data, dict) else []
     portable = [x for x in rows if x.get("scope") == "portable"]
-    integrations = [x for x in rows if x.get("scope") in ("native-case-integration", "configured-data-integration")]
+    integrations = [x for x in rows if x.get("scope") in ("native-case-integration", "configured-data-integration", "sympy-integration")]
     ok = bool(portable) and len(portable) + len(integrations) == len(rows)
     ok = ok and all(x.get("verified") is True for x in portable)
-    ok = ok and {x.get("name") for x in integrations} == {"docs", "anchor_check", "stages"}
+    ok = ok and {x.get("name") for x in integrations} == {"docs", "anchor_check", "stages", "alien_real_equation", "alien_real_equation_verify"}
     ok = ok and all(x.get("verified") is None and x.get("status") == "integration_required" for x in integrations)
     return {"state": "passed" if ok else "failed", "portable_examples": len(portable), "excluded_integrations": [x["name"] for x in integrations]}
 

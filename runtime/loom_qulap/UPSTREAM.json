@@ -36,6 +36,26 @@
     "surd_bridge.py": {
       "source": "qulap/surd_bridge.py",
       "sha256": "b9aefc41d3a21f0c906fc890dd2b3fb2c7dd91480091b5442be03e0657635fe4"
+    },
+    "equation_methods.py": {
+      "source": "qulap/equation_methods.py",
+      "sha256": "fb509dc4eabe1236d43c97230d5ef44bcf8a188145ceaa5c477bf4425d5ecbed"
+    },
+    "equation_sheet.py": {
+      "source": "qulap/equation_sheet.py",
+      "sha256": "9db0a553567253c637484273bd2cef492618b0c23756cbc1d5ff0bd98ca87a05"
+    },
+    "pell_equation.py": {
+      "source": "qulap/pell_equation.py",
+      "sha256": "de48b5c41c32658974ff0d492c39fdb55eee21cc3a22ee244c48daae16337cf1"
+    },
+    "temporal_flow.py": {
+      "source": "qulap/temporal_flow.py",
+      "sha256": "e2bf9a821bef3d7990f9ad9ad966f977eb0d8134ae202fd7bfd3e34a659b4fa3"
+    },
+    "widest_route.py": {
+      "source": "qulap/widest_route.py",
+      "sha256": "dacca881253c9bc6dc404f34d64278181380facd886a9814ac84173d0fa8082f"
     }
   },
   "local_changes": [

@@ -1,0 +1,32 @@
+# Each root of T24 is repeated twice. Division removes x = 1 from the domain.
+let definitions = ["t0=1","t1=x","t2=2*x*t1-t0","t3=2*x*t2-t1","t4=2*x*t3-t2","t5=2*x*t4-t3","t6=2*x*t5-t4","t7=2*x*t6-t5","t8=2*x*t7-t6","t9=2*x*t8-t7","t10=2*x*t9-t8","t11=2*x*t10-t9","t12=2*x*t11-t10","t13=2*x*t12-t11","t14=2*x*t13-t12","t15=2*x*t14-t13","t16=2*x*t15-t14","t17=2*x*t16-t15","t18=2*x*t17-t16","t19=2*x*t18-t17","t20=2*x*t19-t18","t21=2*x*t20-t19","t22=2*x*t21-t20","t23=2*x*t22-t21","t24=2*x*t23-t22"]
+let chebyshev = alien_real_equation(definitions, "(x-1)*t24^2/(x-1)=0", 30)
+print chebyshev["distinct_root_count"]
+print chebyshev["roots"][0]
+print chebyshev["excluded_real_points"]
+expect chebyshev["distinct_root_count"] == 24
+expect chebyshev["roots"][0]["multiplicity"] == 2
+expect chebyshev["excluded_real_points"][0]["lo"] == "1"
+let chebyshev_check = alien_real_equation_verify(definitions, "(x-1)*t24^2/(x-1)=0", chebyshev)
+expect chebyshev_check["checked_intervals"] == 25
+let quintic = alien_real_equation([], "x^5-x-1=0", 50)
+print quintic["roots"]
+expect quintic["distinct_root_count"] == 1
+expect alien_real_equation_verify([], "x^5-x-1=0", quintic)["digits_checked"] == 50
+let pell = alien_pell(61, 1)
+print pell["x"]
+print pell["y"]
+expect pell["x"] == "1766319049"
+expect pell["y"] == "226153980"
+let tenth = alien_pell(61, 1, 10)
+expect tenth["generator_exponent"] == 10
+expect len(tenth["x"]) == 96
+expect alien_pell(2, -1, 10)["y"] == "6625109"
+let negative = alien_pell(3, -1)
+expect negative["solution_kind"] == "NO_POSITIVE_INTEGER_SOLUTION"
+let wilkinson = alien_real_equation([], "(x-1)*(x-2)*(x-3)*(x-4)*(x-5)*(x-6)*(x-7)*(x-8)*(x-9)*(x-10)*(x-11)*(x-12)*(x-13)*(x-14)*(x-15)*(x-16)*(x-17)*(x-18)*(x-19)*(x-20)=0")
+expect wilkinson["distinct_root_count"] == 20
+expect wilkinson["roots"][19]["lo"] == "20"
+let guide = alien_equation_methods("denominator")
+print guide["methods"][0]["tactic"]
+expect guide["methods"][0]["operation"] == "real_equation"
